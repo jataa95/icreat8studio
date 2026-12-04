@@ -26,7 +26,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 70, fontSize: 120, lineHeight: 0.9, fontWeight: 900, letterSpacing: -4, textTransform: "uppercase" }}>
           <span>From sketch</span>
-          <span style={{ color: "#ff3d8b" }}>to shipment.</span>
+          <span style={{ color: "#8a9658" }}>to shipment.</span>
         </div>
         <div style={{ display: "flex", marginTop: "auto", gap: 14 }}>
           {["Production", "Mockups", "Branding", "Embellishment", "Shipping"].map((t) => (

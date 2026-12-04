@@ -7,7 +7,7 @@ export function Ticker() {
   const bb = [...b, ...b, ...b];
   return (
     <div className="tapes" aria-label={`Services: ${ticker.join(", ")}`}>
-      <div className="tape tape--pink" aria-hidden="true">
+      <div className="tape tape--accent" aria-hidden="true">
         <div className="tape__track">
           {a.map((x, i) => (
             <span key={i}>

@@ -8,7 +8,7 @@ const stickers = ["Shipments", "Embellish", "Factory", "Reviews", "Create", "We 
 
 export function Proof() {
   return (
-    <section className="proof section section--pink" id="made" aria-labelledby="proof-title">
+    <section className="proof section section--accent" id="made" aria-labelledby="proof-title">
       <div className="section__head section__head--split">
         <div>
           <LotTag {...lots.proof} />
@@ -54,9 +54,9 @@ export function Proof() {
           </figcaption>
         </Reveal>
         <Reveal as="figure" className="bento__d" delay={80}>
-          <LoopVideo src="/video/shoot.mp4" poster="/video/shoot.webp" label="Two models in fitted pink tanks and printed bandanas" />
+          <LoopVideo src="/video/studio.mp4" poster="/video/studio.webp" label="A client at the iCreate studio in front of the logo wall" />
           <figcaption>
-            <span>Fig. 04</span> On set
+            <span>Fig. 04</span> At the studio
           </figcaption>
         </Reveal>
         <Reveal as="figure" className="bento__e" delay={160}>
