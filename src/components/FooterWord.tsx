@@ -11,8 +11,8 @@ const WORD = "ICREATE";
  * exactly, gutter to gutter, at every width (vw sizing can't account for the
  * gutters or the font's side bearings).
  *
- * Motion: when it scrolls into view each letter rises out of its own mask, then
- * an ink fill sweeps across the whole word, left to right. A soft sheen follows
+ * Motion: when it scrolls into view each letter drifts up out of a soft blur, then
+ * a feathered green fill sweeps across the whole word. A soft sheen follows
  * the pointer. Each letter is painted with a slice of one word-wide background,
  * so the fill and sheen run across the word as a whole, not letter by letter.
  */
