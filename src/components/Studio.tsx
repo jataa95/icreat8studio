@@ -9,9 +9,9 @@ export function Studio() {
       <div className="studio__grid">
         <figure className="studio__film">
           <Reg />
-          <LoopVideo src="/video/montage.mp4" poster="/video/montage.webp" label="Clients and the team at the iCreate studio" />
+          <LoopVideo src="/video/montage.mp4" poster="/video/montage.webp" label="The team styling and shooting clients at the iCreate studio" />
           <figcaption>
-            <span>Fig. C</span> Clients at the studio
+            <span>Fig. C</span> Behind the scenes
           </figcaption>
         </figure>
 

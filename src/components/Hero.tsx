@@ -9,46 +9,62 @@ const proof = [
 ];
 
 /**
- * Read order: eyebrow → headline → lede → one primary action (the secondary is a
- * quiet text link) → proof strip. The on-set clip fills the right of the screen
- * on desktop and sits behind the copy on phones.
+ * The clip stands in the centre; the headline splits around it, reading from top
+ * left ("From sketch") to bottom right ("to shipment."), with both halves
+ * overlapping the clip's edges. Under the right half: lede, then one primary
+ * action. Proof runs along the bottom. The real <h1> is one sentence for
+ * screen readers; the split halves are decorative.
  */
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero__media">
-        <LoopVideo src="/video/shoot.mp4" poster="/video/shoot.webp" label="Two models on set in fitted pink tanks made by iCreate" />
-        <p className="hero__fig">
-          <span>Fig. A</span> On set, latest run
-        </p>
-      </div>
+      <h1 id="hero-title" className="sr-only">
+        From sketch to shipment. {site.name}, {site.tagline.toLowerCase()} in Lagos.
+      </h1>
 
-      <div className="hero__body">
-        <p className="hero__eyebrow">
-          <i aria-hidden="true" />
-          {site.tagline} <span>— {site.address.line2}</span>
-        </p>
-
-        <h1 id="hero-title" className="hero__title">
-          <span className="line">
-            <span>From sketch</span>
-          </span>
-          <span className="line">
-            <span>
-              to <em>shipment</em>.
+      <div className="hero__stage">
+        <div className="hero__side hero__side--l">
+          <p className="hero__eyebrow">
+            {site.tagline}
+            <i aria-hidden="true" />
+          </p>
+          <p className="hero__big" aria-hidden="true">
+            <span className="line">
+              <span>From</span>
             </span>
-          </span>
-        </h1>
+            <span className="line">
+              <span>sketch</span>
+            </span>
+          </p>
+          <p className="hero__fig">
+            <span>Fig. A</span> On set at the studio, {site.address.line2}
+          </p>
+        </div>
 
-        <p className="hero__lede">
-          We design, sample and manufacture clothing for independent brands, so you can launch without owning a factory.
-        </p>
+        <div className="hero__media">
+          <LoopVideo src="/video/crew.mp4" poster="/video/crew.webp" label="The iCreate crew on set at the studio in Ojuelegba" />
+        </div>
 
-        <div className="hero__ctas">
-          <Btn href="#start">Start your brand</Btn>
-          <a className="hero__link" href="#vault">
-            or browse the design vault <Arrow />
-          </a>
+        <div className="hero__side hero__side--r">
+          <p className="hero__big" aria-hidden="true">
+            <span className="line">
+              <span>to</span>
+            </span>
+            <span className="line">
+              <span>
+                <em>shipment.</em>
+              </span>
+            </span>
+          </p>
+          <p className="hero__lede">
+            We design, sample and manufacture clothing for independent brands, so you can launch without owning a factory.
+          </p>
+          <div className="hero__ctas">
+            <Btn href="#start">Start your brand</Btn>
+            <a className="hero__link" href="#vault">
+              or browse the design vault <Arrow />
+            </a>
+          </div>
         </div>
       </div>
 
