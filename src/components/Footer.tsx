@@ -1,5 +1,6 @@
 import { nav, site, waLink } from "@/content/site";
 import { Arrow } from "./ui";
+import { FooterWord } from "./FooterWord";
 
 export function Footer() {
   return (
@@ -58,9 +59,7 @@ export function Footer() {
         </a>
       </div>
 
-      <p className="footer__word" aria-hidden="true">
-        ICREATE
-      </p>
+      <FooterWord />
 
       <div className="footer__base">
         <p>© {site.name}. Clothing brand manufacturer.</p>
