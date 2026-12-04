@@ -2332,13 +2332,15 @@ label.field > span {
   text-transform: uppercase;
 }
 /* Footer wordmark: fitted gutter to gutter by FooterWord.tsx, then revealed,
-   ink-filled and lit by the pointer. */
+   ink-filled and lit by the pointer. Everything eases in softly: letters drift
+   up out of a blur (no hard mask edge), and the fill has a feathered front. */
 @property --fill {
   syntax: "<percentage>";
   inherits: true;
-  initial-value: 0%;
+  initial-value: -30%;
 }
 .fw {
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
   padding: clamp(24px, 4vw, 56px) 0 clamp(18px, 2vw, 28px);
   cursor: default;
   user-select: none;
@@ -2347,7 +2349,7 @@ label.field > span {
   --ww: 100%;
   --mx: -999px;
   --my: 50%;
-  --fill: 0%;
+  --fill: -30%;
   display: flex;
   justify-content: space-between;
   width: max-content;
@@ -2357,15 +2359,13 @@ label.field > span {
   line-height: 0.74;
   letter-spacing: -0.03em;
   white-space: nowrap;
-  transition: --fill 1.8s 0.75s var(--ease-io);
+  transition: --fill 2.6s 0.9s cubic-bezier(0.45, 0, 0.2, 1);
 }
 .fw.is-in .fw__word {
-  --fill: 100%;
+  --fill: 130%;
 }
-/* Mask: each letter rises out of its own window. */
 .fw__m {
   display: block;
-  overflow: hidden;
   padding: 0.04em 0 0.02em;
   margin-right: -0.03em;
 }
@@ -2375,12 +2375,12 @@ label.field > span {
 .fw__l {
   display: block;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 240, 235, 0.32);
+  -webkit-text-stroke: 1px rgba(242, 240, 235, 0.3);
   /* One word-wide background, sliced per letter via --lx:
-     pointer sheen, then the ink fill sweeping left to right. */
+     pointer sheen, then the ink fill with a feathered leading edge. */
   background-image:
-    radial-gradient(circle calc(var(--ww) * 0.16) at calc(var(--mx) - var(--lx, 0px)) var(--my), rgba(242, 240, 235, 0.55), transparent 70%),
-    linear-gradient(90deg, var(--accent) var(--fill), transparent var(--fill));
+    radial-gradient(circle calc(var(--ww) * 0.18) at calc(var(--mx) - var(--lx, 0px)) var(--my), rgba(242, 240, 235, 0.45), transparent 70%),
+    linear-gradient(90deg, var(--accent) calc(var(--fill) - 22%), transparent var(--fill));
   background-size:
     var(--ww) 100%,
     var(--ww) 100%;
@@ -2390,23 +2390,33 @@ label.field > span {
   background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
-  transform: translateY(108%) rotate(7deg);
-  transform-origin: 0 100%;
-  transition: transform 1.3s var(--ease) calc(var(--i) * 70ms);
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(26%);
+  transition:
+    opacity 1.6s var(--ease-soft) calc(var(--i) * 110ms),
+    filter 1.8s var(--ease-soft) calc(var(--i) * 110ms),
+    transform 2.2s var(--ease-soft) calc(var(--i) * 110ms);
 }
 .fw.is-in .fw__l {
+  opacity: 1;
+  filter: blur(0);
   transform: none;
 }
 .fw.is-in .fw__m:hover .fw__l {
-  transform: translateY(-5%);
-  transition-duration: 0.5s;
-  transition-delay: 0s;
+  transform: translateY(-3%);
+  transition:
+    transform 0.9s var(--ease-soft),
+    opacity 0s,
+    filter 0s;
 }
 @media (prefers-reduced-motion: reduce) {
   .fw__word {
-    --fill: 100%;
+    --fill: 130%;
   }
   .fw__l {
+    opacity: 1;
+    filter: none;
     transform: none;
   }
 }
